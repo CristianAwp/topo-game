@@ -1,0 +1,160 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+  user-select: none;
+}
+
+#ui {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 24px;
+}
+
+#instructions {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#inventory {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+#inventory button {
+  padding: 10px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+#inventory button.active {
+  background: rgba(100,200,100,0.9);
+}
+
+#graphics-settings {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.7);
+  padding: 10px;
+  pointer-events: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Instrument UI (Bubble Level) */
+#instrument-ui {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(200,200,200,0.9);
+  padding: 20px;
+  border-radius: 10px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.bubble-container {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid black;
+  background: rgba(200, 255, 200, 0.5);
+  position: relative;
+}
+
+.bubble {
+  width: 30px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+.screw-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* Lens UI */
+#lens-ui {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, transparent 30%, black 70%);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.lens-crosshair {
+  width: 2px;
+  height: 100%;
+  background: rgba(255,0,0,0.5);
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+}
+
+.lens-crosshair::after {
+  content: '';
+  width: 100%;
+  height: 2px;
+  background: rgba(255,0,0,0.5);
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+}
+
+#measurement-data {
+  position: absolute;
+  top: 20px;
+  color: lime;
+  font-family: monospace;
+  font-size: 18px;
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+}
+
+#lens-ui button {
+  position: absolute;
+  bottom: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+#btn-leave-lens {
+  right: 20px;
+}
+#btn-measure {
+  left: 20px;
+}

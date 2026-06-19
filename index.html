@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topo Game</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="ui">
+      <div id="crosshair">+</div>
+      <div id="instructions">Click to play<br><span style="font-size:12px;">WASD to move, 1-5 to equip, Left Click to place, E to interact</span></div>
+      <div id="inventory">
+        <button id="item-nail">Nail</button>
+        <button id="item-prism">Prism</button>
+        <button id="item-station">Total Station</button>
+        <button id="item-theodolite">Theodolite</button>
+        <button id="item-usb">USB Stick</button>
+      </div>
+      <div id="graphics-settings">
+        Graphics: 
+        <button id="btn-low">Low</button>
+        <button id="btn-high">High</button>
+      </div>
+      <div id="instrument-ui" class="hidden">
+        <div class="bubble-container">
+          <div class="bubble" id="bubble"></div>
+        </div>
+        <div class="screw-controls">
+          <button id="screw-left">Left Screw</button>
+          <button id="screw-right">Right Screw</button>
+          <button id="screw-back">Back Screw</button>
+        </div>
+        <button id="btn-leave-instrument">Leave</button>
+      </div>
+      <div id="lens-ui" class="hidden">
+        <div class="lens-crosshair"></div>
+        <div id="measurement-data"></div>
+        <button id="btn-measure">Measure</button>
+        <button id="btn-leave-lens">Leave Lens</button>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
