@@ -22,15 +22,26 @@ export class InteractableSystem {
                 if(intersects.length > 0) { console.log('Hit:', intersects[0].object); }
                 
                 
+                
                 if (intersects.length > 0) {
-                    let obj = intersects[0].object;
-                    
-                    // Traverse up to find the interactable root object
-                    while(obj && !obj.userData.isInteractable && obj.parent && obj.parent.type !== 'Scene') {
-                        obj = obj.parent;
+                    let obj = null;
+                    // Find the closest interactable object in the ray path within 5m
+                    for (let i = 0; i < intersects.length; i++) {
+                        if (intersects[i].distance > 5) break;
+                        
+                        let current = intersects[i].object;
+                        while(current && current.type !== 'Scene') {
+                            if (current.userData && current.userData.isInteractable) {
+                                obj = current;
+                                break;
+                            }
+                            current = current.parent;
+                        }
+                        if (obj) break;
                     }
 
-                    if (obj && obj.userData.isInteractable && intersects[0].distance < 5) {
+                    if (obj) {
+
 
                         const type = obj.userData.type;
                         if ((type === 'station' || type === 'theodolite' || type === 'level')) {
