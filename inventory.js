@@ -6,6 +6,8 @@ export class Inventory {
             'prism': document.getElementById('item-prism'),
             'station': document.getElementById('item-station'),
             'theodolite': document.getElementById('item-theodolite'),
+            'level': document.getElementById('item-level'),
+            'rod': document.getElementById('item-rod'),
             'usb': document.getElementById('item-usb')
         };
 
@@ -27,7 +29,9 @@ export class Inventory {
                 case '2': this.selectItem('prism'); break;
                 case '3': this.selectItem('station'); break;
                 case '4': this.selectItem('theodolite'); break;
-                case '5': this.selectItem('usb'); break;
+                case '5': this.selectItem('level'); break;
+                case '6': this.selectItem('rod'); break;
+                case '7': this.selectItem('usb'); break;
             }
         });
     }

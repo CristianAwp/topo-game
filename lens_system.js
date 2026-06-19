@@ -83,7 +83,7 @@ export class LensSystem {
             let obj = intersects[i].object;
             while(obj.parent && obj.parent.type === 'Group') obj = obj.parent;
             
-            if (obj.userData.type === 'prism') {
+            if (obj.userData.type === 'prism' || obj.userData.type === 'rod') {
                 prismHit = obj;
                 break;
             } else if (obj.userData.isEnvironment) {
@@ -139,11 +139,18 @@ export class LensSystem {
         this.dataDisplay.innerHTML = `Dist: ${dStr}m<br>Hz: ${aStr}g<br>V: ${zStr}g`;
 
         // Store measurement in instrument
+        
+        // Identify target name and height
+        const targetName = prismHit.userData.pointName || ("P" + (this.activeInstrument.userData.measurements.length + 1));
+        const h_prisma = prismHit.userData.type === 'rod' ? "0.000" : "2.000";
+
         this.activeInstrument.userData.measurements.push({
-            pointId: `P${this.activeInstrument.userData.measurements.length + 1}`,
+            pointId: targetName,
             distance: dStr,
             hz: aStr,
-            v: zStr
+            v: zStr,
+            h_prisma: h_prisma
         });
+
     }
 }
