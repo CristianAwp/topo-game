@@ -21,14 +21,17 @@ export class InteractableSystem {
                 const intersects = this.raycaster.intersectObjects(this.scene.children, true);
                 if(intersects.length > 0) { console.log('Hit:', intersects[0].object); }
                 
+                
                 if (intersects.length > 0) {
                     let obj = intersects[0].object;
-                    // Find root group if it's part of a composite mesh
-                    while(obj.parent && obj.parent.type === 'Group') {
+                    
+                    // Traverse up to find the interactable root object
+                    while(obj && !obj.userData.isInteractable && obj.parent && obj.parent.type !== 'Scene') {
                         obj = obj.parent;
                     }
 
-                    if (obj.userData.isInteractable && intersects[0].distance < 5) {
+                    if (obj && obj.userData.isInteractable && intersects[0].distance < 5) {
+
                         const type = obj.userData.type;
                         if ((type === 'station' || type === 'theodolite' || type === 'level')) {
                             // If USB is equipped, handle data export later
@@ -201,7 +204,29 @@ export class InteractableSystem {
             lens.position.set(0, 1.6, 0);
             mesh.add(lens);
 
-            mesh.position.copy(position);
+            
+            // Snap to nearest nail if close enough
+            let nearestNail = null;
+            let minDist = 2.0;
+            for (const item of this.items) {
+                if (item.userData.type === 'nail') {
+                    const dist = new THREE.Vector2(item.position.x, item.position.z)
+                                    .distanceTo(new THREE.Vector2(position.x, position.z));
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearestNail = item;
+                    }
+                }
+            }
+
+            if (nearestNail) {
+                mesh.position.set(nearestNail.position.x, nearestNail.position.y, nearestNail.position.z);
+                mesh.userData.stationName = nearestNail.userData.pointName;
+            } else {
+                mesh.position.copy(position);
+                mesh.userData.stationName = "Free Station";
+            }
+
             mesh.userData.isLeveled = false;
             mesh.userData.bubbleX = (Math.random() - 0.5) * 80;
             mesh.userData.bubbleY = (Math.random() - 0.5) * 80;
