@@ -60,8 +60,8 @@ export class Environment {
             
             // Flatten a bit in the center for the city
             const distFromCenter = Math.sqrt(x*x + z*z);
-            if (distFromCenter < 50) {
-                y *= (distFromCenter / 50); // fade out noise towards center
+            if (distFromCenter < 120) {
+                y *= (distFromCenter / 120); // fade out noise towards center
             }
 
             vertices[i + 1] = y;
@@ -90,10 +90,10 @@ export class Environment {
         });
         this.buildings = [];
 
-        const citySize = 40;
+        const citySize = 100;
         const buildingMaterial = new THREE.MeshLambertMaterial({ color: 0xcccccc });
 
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 20; i++) {
             const width = 5 + Math.random() * 10;
             const depth = 5 + Math.random() * 10;
             const height = 10 + Math.random() * 30;

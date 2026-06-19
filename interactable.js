@@ -13,6 +13,42 @@ export class InteractableSystem {
     }
 
     setupInteractionListener(levelingMinigame, lensSystem) {
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'KeyR' || e.code === 'Delete' || e.code === 'Backspace') {
+                if (document.pointerLockElement !== document.body) return;
+
+                this.raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
+                const intersects = this.raycaster.intersectObjects(this.scene.children, true);
+                
+                if (intersects.length > 0) {
+                    let obj = null;
+                    for (let i = 0; i < intersects.length; i++) {
+                        if (intersects[i].distance > 5) break;
+                        
+                        let current = intersects[i].object;
+                        while(current && current.type !== 'Scene') {
+                            if (current.userData && current.userData.isInteractable) {
+                                obj = current;
+                                break;
+                            }
+                            current = current.parent;
+                        }
+                        if (obj) break;
+                    }
+
+                    if (obj) {
+                        this.scene.remove(obj);
+                        const index = this.items.indexOf(obj);
+                        if (index > -1) {
+                            this.items.splice(index, 1);
+                        }
+                        console.log("Removed item", obj.userData.type);
+                    }
+                }
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.code === 'KeyE') {
                 if (document.pointerLockElement !== document.body) return;
@@ -60,7 +96,7 @@ export class InteractableSystem {
                                 csvContent += "h_aparat;punct_statie;punct_vizat;hz;v;L;h_prisma\n";
                                 
                                 const stName = obj.userData.stationName || "Unknown";
-                                const h_aparat = "1.600";
+                                const h_aparat = obj.userData.h_aparat || "1.600";
                                 
                                 measurements.forEach(row => {
                                     // row.distance is L
@@ -164,9 +200,30 @@ export class InteractableSystem {
             geo.add(rod);
             geo.add(prism);
             mesh = geo;
-            mesh.position.copy(position);
+            
+            let nearestNail = null;
+            let minDist = 2.0;
+            for (const item of this.items) {
+                if (item.userData.type === 'nail') {
+                    const dist = new THREE.Vector2(item.position.x, item.position.z)
+                                    .distanceTo(new THREE.Vector2(position.x, position.z));
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearestNail = item;
+                    }
+                }
+            }
+
+            if (nearestNail) {
+                mesh.position.set(nearestNail.position.x, nearestNail.position.y + 2, nearestNail.position.z);
+                mesh.userData.pointName = nearestNail.userData.pointName;
+            } else {
+                mesh.position.copy(position);
+                mesh.position.y += 2; 
+                mesh.userData.pointName = "Unknown";
+            }
+
         }
-        
         else if (itemType === 'rod') {
             // Mira: rectangular rod, taller, with some texture mapping to simulate graduations
             const geo = new THREE.BoxGeometry(0.1, 4, 0.05);
@@ -191,9 +248,29 @@ export class InteractableSystem {
             
             const mat = new THREE.MeshLambertMaterial({ map: tex });
             mesh = new THREE.Mesh(geo, mat);
-            mesh.position.copy(position);
-            mesh.position.y += 2; // half height of 4m rod
-            mesh.userData.pointName = "Unknown";
+            
+            let nearestNail = null;
+            let minDist = 2.0;
+            for (const item of this.items) {
+                if (item.userData.type === 'nail') {
+                    const dist = new THREE.Vector2(item.position.x, item.position.z)
+                                    .distanceTo(new THREE.Vector2(position.x, position.z));
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearestNail = item;
+                    }
+                }
+            }
+
+            if (nearestNail) {
+                mesh.position.set(nearestNail.position.x, nearestNail.position.y + 2, nearestNail.position.z);
+                mesh.userData.pointName = nearestNail.userData.pointName;
+            } else {
+                mesh.position.copy(position);
+                mesh.position.y += 2; 
+                mesh.userData.pointName = "Unknown";
+            }
+
         }
         else if (itemType === 'level') {
             // Nivela - similar to theodolite but green and horizontal only
@@ -237,6 +314,15 @@ export class InteractableSystem {
                 mesh.position.copy(position);
                 mesh.userData.stationName = "Free Station";
             }
+            
+            document.exitPointerLock();
+            let hInput = prompt("Introdu inaltimea aparatului (h_aparat) in metri:", "1.600");
+            if (!hInput || isNaN(parseFloat(hInput))) {
+                hInput = "1.600";
+            } else {
+                hInput = parseFloat(hInput).toFixed(3);
+            }
+            mesh.userData.h_aparat = hInput;
 
             mesh.userData.isLeveled = false;
             mesh.userData.bubbleX = (Math.random() - 0.5) * 80;
@@ -293,6 +379,15 @@ export class InteractableSystem {
                 mesh.position.copy(position);
                 mesh.userData.stationName = "Free Station";
             }
+            
+            document.exitPointerLock();
+            let hInput = prompt("Introdu inaltimea aparatului (h_aparat) in metri:", "1.600");
+            if (!hInput || isNaN(parseFloat(hInput))) {
+                hInput = "1.600";
+            } else {
+                hInput = parseFloat(hInput).toFixed(3);
+            }
+            mesh.userData.h_aparat = hInput;
 
 
             mesh.userData.isLeveled = false;
